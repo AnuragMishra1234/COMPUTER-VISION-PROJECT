@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Instance Segmentation Assignment</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <h1>Instance Segmentation using SAM + YOLOv8</h1>
+        <p class="subtitle">
+          Upload an image and see object instances segmented with colored masks and labeled with detected object names.
+        </p>
+      </header>
+
+      <section class="upload-section">
+        <form method="POST" enctype="multipart/form-data">
+          <label for="image">Choose an image:</label>
+          <input type="file" name="image" id="image" accept="image/*" required />
+          <button type="submit">Run Instance Segmentation</button>
+        </form>
+
+        {% if error %}
+          <p class="error">{{ error }}</p>
+        {% endif %}
+      </section>
+
+      {% if result_image %}
+      <section class="result-section">
+        <h2>Result</h2>
+        <p>Detected objects are shown with colored instance masks and labels.</p>
+        <img
+          src="data:image/png;base64,{{ result_image }}"
+          alt="Instance Segmentation Result"
+          class="result-image"
+        />
+      </section>
+      {% endif %}
+
+      <footer>
+        <p>
+          Computer Vision Assignment Project – Instance Segmentation (Mask R-CNN, SAM + YOLOv8)
+        </p>
+      </footer>
+    </div>
+  </body>
+</html>
